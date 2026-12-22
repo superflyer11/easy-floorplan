@@ -190,7 +190,7 @@ uses a sun 30° high.
 
 ## Skylights
 
-A [roof window](appearance.md#roof-windows) lays a patch of sun on the floor in its own shape
+A [roof window](elements.md#roof-windows) lays a patch of sun on the floor in its own shape
 and size. The patch lands close to the skylight at midday and further away in the evening.
 
 ```yaml

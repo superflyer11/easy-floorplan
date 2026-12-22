@@ -52,3 +52,12 @@ meet only at a corner count as apart. A room with eight or more tinted neighbors
   so it suits printing and documents, not pen plotters or CAD.
 
 To try both, see the [live preview](../../docker/README.md#live-appearance-preview).
+
+## Background images on older WebViews
+
+Without support for height-aware container units, the plan could collapse to zero width and leave
+only a badge visible. The card has a width fallback for that. The picture reproduces the failure in
+Chromium with the CSS support removed; it matches the symptoms in issue #339, but the cause on the
+reporter's device was not confirmed.
+
+![Before the fallback, the plan collapses and only a badge remains; after the fallback, the background image and badge stay aligned.](../img/floor-image-cqh-fallback.jpg)

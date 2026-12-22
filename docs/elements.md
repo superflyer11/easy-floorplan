@@ -9,11 +9,12 @@ skylights & passages**,
 duplicate and delete them; each floor holds its own set.
 
 - [Devices](#devices), with [labels](#labels), [badges](#badges) and
-  [more readings](#more-readings-per-device)
+  [more readings](#more-readings-per-device), or one that [follows a room](#follow-a-room)
 - [Doors, windows, skylights and passages](#doors-windows-skylights--passages)
 - [Balcony railings](#balcony-railings)
 - [Areas](#areas)
 - [Furniture](#furniture)
+- [Screens](#screens): a TV that shows what is playing
 - [Live position trackers](#live-position-trackers)
 - [Animations](#animations): [press feedback](#press-feedback),
   [presence ripples](#presence-ripples), [profile pictures](#profile-pictures) and
@@ -167,6 +168,39 @@ Hidden readings still count in the numbering. To show tenths on a thermostat, se
 the first entry in `readings`, and the editor rewrites them when you change a device's
 readings. `badgeEntity: secondary` means position `0`.
 
+### Follow a room
+
+`follow` moves a device to the room that a presence sensor names, such as one from Bermuda or
+ESPresense, or a vacuum's current room. With `badgeContent: picture`, a person's photo moves from
+room to room. It is set in YAML only:
+
+```yaml
+items:
+  - id: florian
+    entity: person.florian
+    x: 120
+    'y': 80
+    badgeContent: picture
+    follow:
+      entity: sensor.bermuda_florian_phone_area   # state: "Kitchen", "Guest Room", …
+      at:                                          # optional: exact spot for a state
+        Garage: { x: 210, 'y': 160 }
+      spacing: 44                                  # gap when several share a room
+    visibility:
+      - { condition: state, entity: person.florian, state: home }
+```
+
+![Two people's photos following their room sensors: one moves from the living room to the kitchen and back, the other from the kitchen to the bedroom; two in the same room line up side by side.](img/follow-room.gif)
+
+- The sensor's state has to match the `name` or `id` of an [area](#areas) on that floor, or a state
+  listed under `at`.
+- For any other state, such as `not_home`, the device is hidden.
+- Devices in the same room line up side by side. `spacing` comes from the first of them.
+- To follow someone across floors, add the device to each floor.
+- Keep `x` and [`'y'`](configuration.md#writing-coordinates-in-yaml) on the device. Its
+  [cast light](lighting.md#cast-light) stays there, and so does its room for
+  [`showOnlyWhenZoomed`](behavior.md#devices-that-only-appear-up-close).
+
 ## Doors, windows, skylights & passages
 
 Pick **Door**, **Window** or **Passage** in the toolbar and click on or near a wall; it snaps
@@ -230,9 +264,6 @@ panel.
 - **Hinge** and **Opens** set which side the leaf hangs on and which way it swings (`flipH`,
   `flipV`).
 
-For windows with stacked panes and doors with glazed panels, see
-[Multipane windows](window-multipane.md).
-
 ### Top-hinged windows
 
 Set `motion: awning` for a window hinged at the top that swings out at the bottom:
@@ -285,6 +316,65 @@ In the editor these are under **Sensors → Sensor readings**:
 The defaults suit a Shelly BLU Door/Window, which reads 0° shut, about 5° tilted and 0° again
 swung open. The tilt sensor does not say how far the window is *swung* open; that comes from
 `entity`. A handle sensor whose state is `tilted` needs no tilt sensor.
+
+### Multipane windows
+
+Give a window `panes` when it is split into stacked panes that open separately. List them from the
+bottom up, one to eight:
+
+```yaml
+# Three stacked panes, only the middle one opens.
+type: window
+sill: 0
+openingHeight: 200
+entity: binary_sensor.living_window
+panes:
+  - motion: fixed
+  - motion: awning
+  - motion: fixed
+```
+
+```yaml
+# American single-hung window; add slide-down to the top for double-hung.
+panes:
+  - motion: slide-up
+    entity: cover.lower_sash
+  - motion: fixed
+```
+
+| Three panes, middle pane hinged at the top | Single-hung, lower sash slides up |
+| --- | --- |
+| ![The middle pane tilts out between two fixed panes. The window beside it is closed.](img/window-multipane-three-pane.png) | ![The lower sash slides up over the fixed upper pane. The window beside it is closed.](img/window-multipane-single-hung.png) |
+
+| Pane key | What it does |
+| --- | --- |
+| `height` | Its share of the height (default `1`) |
+| `motion` | `fixed`, `swing`, `awning`, `slide-up` or `slide-down` |
+| `entity` | Its own contact or cover. By default it follows the window's entity and `invert` |
+| `invert` | Swap open and closed, for a pane with its own entity |
+
+`openingHeight` is the height of the glass in canvas units, and `sill: 0` starts it at the floor. The
+3D view shows every pane. The flat plan shows the one that is open furthest. In the editor, panes
+are under **Properties**. Tapping acts on the whole window; to control one pane, add a device for it.
+
+### Door panels
+
+Give a door `panels` to mix glass and solid parts, listed from the bottom up:
+
+```yaml
+type: door
+panels:
+  - { height: 1, material: solid }
+  - { height: 1, material: glass }
+  - { height: 1, material: glass }
+```
+
+| Doors closed | Doors open |
+| --- | --- |
+| ![A fully glazed door on the left and the example with a solid bottom panel on the right.](img/door-panels-closed.png) | ![All three panels swing together on each door, including the solid bottom panel.](img/door-panels-open.png) |
+
+`height` is each panel's share (default `1`) and `material` is `glass` or `solid` (default). The
+whole leaf moves together, and a double door repeats the panels on both leaves.
 
 ### Roof windows
 
@@ -352,6 +442,7 @@ its own state, so an open window behind a closed shutter shows both.
 ### Colors and icons
 
 - **Active color** is the leaf's color while open; the theme's primary color by default.
+- **Frame and glazing bars** (`frameColor`) colors the frame in the 3D view.
 - **Show icon** adds a badge beside the opening that opens the entity's dialog. It is off by
   default. Turn it on for a roll-up, which leaves only a thin line on the plan when raised.
 - **Shutter icon** does the same for the shutter. It is on when the opening has its own entity
@@ -515,6 +606,35 @@ furniture:
 Or paste a symbol's JSON into **Project → Symbols**, which checks it and adds it to the picker.
 The [symbol guide](../furniture/README.md) has the full format, and explains how to contribute
 a symbol to the library.
+
+## Screens
+
+`screens` shows a media player's picture on a TV in the plan: a screen capture or album art. It is
+set in YAML only, on a floor under `floors:`, even if you have one floor:
+
+```yaml
+floors:
+  - id: ground
+    name: Ground floor
+    screens:
+      - entity: media_player.living_room_tv
+        corners:
+          tl: { x: 675, 'y': 88 }
+          tr: { x: 703, 'y': 144 }
+          bl: { x: 675, 'y': 112 }
+```
+
+| Key | What it does |
+| --- | --- |
+| `entity` | The media player |
+| `corners` | Three corners of the TV on the canvas: top left, top right and bottom left |
+| `states` | States to show it in. By default any but `off`, `standby`, `unavailable` and `unknown` |
+| `opacity` | `0` to `1` (default `1`) |
+| `showBlank` | Also draw a picture that is all black, as some apps send (default `false`) |
+
+![A TV in a rendered demo apartment showing the player's picture, changing with it, and an all-black capture skipped](img/screens.gif)
+
+No picture is shown during [history replay](configuration.md#history-replay).
 
 ## Live position trackers
 

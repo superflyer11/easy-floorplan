@@ -245,7 +245,7 @@ More models: [air handler, rug, water heater and stairs](img/furniture-3d-detail
 [corner shower](img/furniture-3d-corner-shower.png).
 
 Each piece can set its own **3D height** (`height3d`) and
-[height above the floor](configuration.md#per-piece-mounting-height). To give your own symbol a
+[height above the floor](elements.md#per-piece-mounting-height). To give your own symbol a
 model, see the [symbol guide](../furniture/README.md#optional-3d-models-version-1).
 
 ## Roofs

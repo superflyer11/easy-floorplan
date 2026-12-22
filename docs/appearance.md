@@ -199,7 +199,7 @@ badges do not. Switch to **Canvas units**.
 
 Below about two-thirds of the canvas width, raise `labelSize` to 20 or 24, or set a minimum size.
 
-For several readings from one device, use [`readings`](configuration.md#more-readings-per-device)
+For several readings from one device, use [`readings`](elements.md#more-readings-per-device)
 on a single badge instead of several badges side by side.
 
 ### Minimum overlay size

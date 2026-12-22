@@ -165,14 +165,14 @@ floors:
 
 In the editor, **Go to floor** is under **Properties** on stairs, and under **Actions → Tap, hold &
 double-tap** on other furniture. Any piece can have it, including
-[one you draw yourself](configuration.md#drawing-your-own).
+[one you draw yourself](elements.md#drawing-your-own).
 
 ![Before and after tapping the staircase icon: the card jumps directly from Ground to Loft](img/floor-navigation-jump.jpg)
 
 - Stairs that lead nowhere, such as `up` on the top floor, get no icon.
 - A link by floor id keeps working when you rename or reorder floors. If the floor is deleted, the
   editor shows **Missing floor** so you can fix it.
-- The [floor switcher](appearance.md#where-the-floor-switcher-sits) stays as well.
+- The [floor switcher](floors-and-3d.md#where-the-floor-switcher-sits) stays as well.
 
 ## Colors for on and off
 
