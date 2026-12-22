@@ -21,11 +21,11 @@ https://github.com/user-attachments/assets/ee1d5fb9-e40e-43af-a748-70698e2e455e
 ## Features
 
 - **Visual editor** — draw walls, doors, windows and furniture, [trace an existing plan](docs/editor.md#tracing-over-an-existing-plan) or [import a room scan](docs/editor.md#importing-a-room-scan).
-- **Live devices** — control lights and switches, and watch doors, windows and covers move, with [badges](docs/elements.md#devices) for readings, [visibility conditions](docs/behavior.md#conditional-device-visibility) and a TV that [shows what is playing](docs/configuration.md#screens).
-- **Lighting** — light from your lamps, day/night dimming, [sunlight](docs/lighting.md), moonlight and [ambient daylight](docs/ambient-daylight.md), and [rendered light layers and overlays](docs/lighting.md#rendered-light-layers) for plans rendered from a 3D model.
-- **Rooms and presence** — zoom into [rooms](docs/elements.md#areas), show presence, [track positions](docs/elements.md#live-position-trackers) and let a person or device [follow the room](docs/configuration.md#follow-a-room) a presence sensor reports.
+- **Live devices** — control lights and switches, and watch doors, windows and covers move, with [badges](docs/elements.md#devices) for readings, [visibility conditions](docs/behavior.md#visibility-conditions) and a TV that [shows what is playing](docs/elements.md#screens).
+- **Lighting** — light from your lamps, day/night dimming, [sunlight](docs/lighting.md), moonlight and [ambient daylight](docs/lighting.md#ambient-daylight), and [rendered light layers and overlays](docs/lighting.md#rendered-light-layers) for plans rendered from a 3D model.
+- **Rooms and presence** — zoom into [rooms](docs/elements.md#areas), show presence, [track positions](docs/elements.md#live-position-trackers) and let a person or device [follow the room](docs/elements.md#follow-a-room) a presence sensor reports.
 - **Multiple floors** — switch floors, [take the stairs](docs/behavior.md#stairs-that-change-floor) or open one from a [`?floor=` link](docs/configuration.md#floor), with [summary badges](docs/floors-and-3d.md#floor-summaries) per floor.
-- **2D and 3D** — the same plan flat or [raised](docs/floors-and-3d.md#3d-view), with [multipane windows and doors](docs/window-multipane.md), [roofs](docs/floors-and-3d.md#roofs) and a [whole-house view](docs/floors-and-3d.md#the-whole-house-in-3d).
+- **2D and 3D** — the same plan flat or [raised](docs/floors-and-3d.md#3d-view), with [multipane windows and doors](docs/elements.md#multipane-windows), [roofs](docs/floors-and-3d.md#roofs) and a [whole-house view](docs/floors-and-3d.md#the-whole-house-in-3d).
 - **Appearance** — [skins](docs/appearance.md#skins), named colors, [zoom and pan](docs/appearance.md#zoom-buttons-and-dragging), and a plan that scales to your screen.
 
 The [guides](#documentation) cover every feature and option.
@@ -90,14 +90,14 @@ editor and locking finished elements in place.
 | --- | --- |
 | [Shared floorplans](docs/shared-floorplan.md) | Display one source drawing across dashboards with independent view settings. |
 | [Editor tasks](docs/editor-tasks.md) | Five walkthroughs: draw walls, place a door or window, bind a sensor, make a light glow, add a floor. |
-| <a name="locking-elements-in-place"></a>[Editor](docs/editor.md) | The workspace, zoom and phone layouts with screenshots, applying changes, plan check, locking and tracing. |
-| <a name="elements"></a><a name="devices"></a><a name="animations"></a><a name="press-feedback"></a><a name="doors-windows-skylights--passages"></a><a name="areas"></a><a name="live-position-trackers"></a><a name="presence-ripples"></a><a name="fans"></a>[Elements and controls](docs/elements.md) | Devices, openings, rooms, trackers and animations, with examples. |
-| <a name="configuration-reference"></a><a name="more-readings-per-device"></a>[Configuration](docs/configuration.md) | YAML keys, defaults, coordinates and a complete example. |
+| <a name="locking-elements-in-place"></a>[Editor](docs/editor.md) | The workspace, applying changes, plan check, locking, tracing and importing a scan. |
+| <a name="elements"></a><a name="devices"></a><a name="animations"></a><a name="press-feedback"></a><a name="doors-windows-skylights--passages"></a><a name="areas"></a><a name="live-position-trackers"></a><a name="presence-ripples"></a><a name="fans"></a>[Elements and controls](docs/elements.md) | Devices, doors and windows, rooms, furniture, trackers and animations, with examples. |
+| <a name="configuration-reference"></a><a name="more-readings-per-device"></a>[Configuration](docs/configuration.md) | Every YAML key with its default, and a complete example. |
 | <a name="follow-the-sun"></a><a name="sunlight"></a>[Lighting](docs/lighting.md) | Device light, sun, moon, skylights, ambient daylight and clouds. |
-| <a name="skins"></a><a name="overlay-scale"></a><a name="compact-header"></a><a name="rotation-that-follows-the-screen"></a><a name="styling-hooks-card-mod"></a>[Appearance](docs/appearance.md) | Skins, colors, line art, SVG export, 3D view, room navigation, scaling and styling. |
+| <a name="skins"></a><a name="overlay-scale"></a><a name="compact-header"></a><a name="rotation-that-follows-the-screen"></a><a name="styling-hooks-card-mod"></a>[Appearance](docs/appearance.md) | Skins, colors, badge size, rotation, line art, SVG export, zoom and styling. |
 | <a name="dead-spaces"></a><a name="doors-on-locks"></a><a name="actions-on-rooms"></a><a name="stairs-that-change-floor"></a><a name="offline-devices"></a><a name="advanced-hiding-logic"></a>[Behaviour](docs/behavior.md) | Actions, visibility, floor navigation and unavailable entities. **Actions → Show code editor** sets YAML-only actions, such as popup-card's `fire-dom-event`, on one element without the whole-card YAML. |
 | [Floors and 3D](docs/floors-and-3d.md) | Floor switcher and summaries, 3D view, roofs and the whole house in 3D. |
-| [Callout info-panels](docs/callout-panels.md) | Spatial telemetry HUD cards with leader lines anchored to elements in 2D/3D. |
+| [Callout info-panels](docs/callout-panels.md) | Small cards of readings, with a line to the room or furniture they belong to. |
 | [Furniture symbols](furniture/README.md) | Creating and contributing your own symbols. |
 | [Video walkthrough](https://youtu.be/M-b7xK-4Bpw) | A community setup guide in Italian. |
 
