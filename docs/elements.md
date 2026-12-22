@@ -357,6 +357,8 @@ its own state, so an open window behind a closed shutter shows both.
 - **Shutter icon** does the same for the shutter. It is on when the opening has its own entity
   too, and off when only the shutter is bound.
 
+  ![A shutter alone has no badge by default. Turning on Shutter icon shows the same badge as a shutter paired with a door.](img/shutter-icon-alone.png)
+
 ### Examples
 
 ```yaml
